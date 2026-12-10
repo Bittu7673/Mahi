@@ -214,7 +214,84 @@ h1 {
         transition: none !important;
     }
 }
+/* PARTY CHALLENGE */
 
+[hidden] {
+    display: none !important;
+}
+
+.party-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 3;
+}
+
+.party-title {
+    font-size: clamp(30px, 7vw, 55px);
+}
+
+.party-question {
+    font-size: 23px;
+    margin: 30px 0;
+    max-width: 400px;
+}
+
+.party-buttons {
+    width: min(100%, 420px);
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+#yesBtn, #noBtn {
+    padding: 16px 25px;
+    border: none;
+    border-radius: 40px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+#yesBtn {
+    background: #00ff99;
+    color: #003322;
+    transition: transform 0.2s;
+}
+
+#noBtn {
+    background: #ff3366;
+    color: white;
+    position: relative;
+    z-index: 5;
+}
+
+#funnyMessage {
+    margin-top: 25px;
+    font-size: 19px;
+    font-weight: bold;
+    min-height: 60px;
+    max-width: 350px;
+}
+
+@media (max-width: 600px) {
+    .party-question {
+        font-size: 20px;
+    }
+
+    #yesBtn, #noBtn {
+        font-size: 15px;
+    }
+}
 </style>
 
 </head>
@@ -271,12 +348,119 @@ h1 {
 
 function startSurprise() {
 
+    document.querySelector(".container").hidden = true;
+
+    document.getElementById("partyPage").hidden = false;
+
+    window.scrollTo(0, 0);
+}
+
+// FUNNY MESSAGES
+
+const funnyMessages = [
+    "Are you serious? 🤨",
+    "Don't be so cheap! 😂",
+    "Nice try, bro! 😎",
+    "Your friends are hungry! 🍕",
+    "Just click YES! 🤣",
+    "The NO button is on vacation! 🏖️"
+];
+
+let noAttempts = 0;
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+function moveNoButton() {
+
+    const buttonWidth = noBtn.offsetWidth;
+    const buttonHeight = noBtn.offsetHeight;
+
+    const maxX = Math.max(
+        0,
+        window.innerWidth - buttonWidth - 20
+    );
+
+    const maxY = Math.max(
+        0,
+        window.innerHeight - buttonHeight - 20
+    );
+
+    const randomX = 10 + Math.random() * maxX;
+    const randomY = 10 + Math.random() * maxY;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = Math.min(randomX, maxX + 10) + "px";
+    noBtn.style.top = Math.min(randomY, maxY + 10) + "px";
+
+    const message =
+        funnyMessages[noAttempts % funnyMessages.length];
+
+    document.getElementById("funnyMessage").textContent =
+        message;
+
+    noAttempts++;
+
+    const scale = Math.min(1 + noAttempts * 0.1, 1.5);
+
+    yesBtn.style.transform = `scale(${scale})`;
+}
+
+// DESKTOP: MOVE WHEN MOUSE APPROACHES
+
+noBtn.addEventListener("mouseenter", moveNoButton);
+
+// MOBILE: MOVE WHEN TOUCHED
+
+noBtn.addEventListener("touchstart", function(event) {
+    event.preventDefault();
+    moveNoButton();
+}, { passive: false });
+
+// PREVENT CLICKING NO
+
+noBtn.addEventListener("click", function(event) {
+    event.preventDefault();
+    moveNoButton();
+});
+
+// YES BUTTON
+
+function sayYes() {
+
     alert(
-        "🎉 Surprise! Your birthday adventure is about to begin! 🎂"
+        "🎉 FINALLY! We knew you were generous! 😂🍕"
     );
 
 }
 
+<!-- PARTY CHALLENGE SCREEN -->
+
+<section id="partyPage" class="party-page" hidden>
+
+    <h1 class="party-title">
+        🎉 PARTY TIME! 🎉
+    </h1>
+
+    <p class="party-question">
+        Will you give us a birthday party? 🍕😂
+    </p>
+
+    <div class="party-buttons">
+
+        <button id="yesBtn" onclick="sayYes()">
+            ✅ YES, OF COURSE!
+        </button>
+
+        <button id="noBtn">
+            ❌ NO, I'M BROKE!
+        </button>
+
+    </div>
+
+    <p id="funnyMessage" aria-live="polite"></p>
+
+</section>
 </script>
 
 </body>
