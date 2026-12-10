@@ -111,7 +111,7 @@
     <section class="screen" id="finale" aria-labelledby="finaleTitle" hidden>
       <div class="card hero">
         <div class="pill">🎊 SURPRISE UNLOCKED 🎊</div>
-        <div class="photo-frame finale-photo" id="finalPhoto"><div class="placeholder">💖<small>Our favourite person</small></div></div>
+        <div class="emoji-large">💖🎂</div>
         <h2 id="finaleTitle">YES! <em>IT'S YOU!</em> ❤️</h2>
         <p>You are not just a friend. You make ordinary moments unforgettable. Life is better with you in it.</p>
         <p class="big-wish">Happy Birthday, Legend! 🎂</p>
@@ -122,6 +122,18 @@
       </div>
     </section>
   </main>
+  <div id="photoPopup" class="photo-popup" role="dialog" aria-modal="true" aria-label="Birthday photo surprise" hidden>
+    <div class="photo-stage">
+      <div class="photo-head"><span>✨ OUR FAVOURITE MEMORIES ✨</span><span id="photoCount">1 / 5</span></div>
+      <img id="slideImage" alt="Birthday memory" src="" />
+      <div class="photo-caption" id="slideCaption" aria-live="polite">Every moment is special ❤️</div>
+      <div class="photo-controls">
+        <button id="prevPhoto" type="button">← Previous</button>
+        <button id="nextPhoto" type="button">Next →</button>
+      </div>
+      <button id="finishPhotos" class="photo-finish" type="button">Continue to birthday wish ❤️</button>
+    </div>
+  </div>
   <div id="confetti" class="confetti" aria-hidden="true"></div>
 </body>
 </html>

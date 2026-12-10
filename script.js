@@ -1,6 +1,6 @@
 'use strict';
 // CUSTOMIZE: Upload a permitted photo to your repository as friend.jpg, then change to 'friend.jpg'.
-const FRIEND_PHOTO = 'friend.jpg';
+const FRIEND_PHOTO = ''; // Homepage stays without a photo; slideshow below uses photo1.jpg ... photo5.jpg
 const screens = ['welcome','party','budget','date','place','contract','secret','finale'];
 const $ = id => document.getElementById(id);
 const state = {budget:'',date:'',place:''};
@@ -64,7 +64,7 @@ $('acceptBtn').addEventListener('click',()=>showScreen('secret'));
 $('unlockBtn').addEventListener('click',()=>{
   const answer=$('secretAnswer').value.trim().replace(/\s+/g,' ').toLowerCase();
   if(answer!== 'i am your friend'){$('secretError').textContent='Almost! Try the exact secret words shown above. ❤️';return;}
-  $('secretError').textContent='';showScreen('finale');celebrate();
+  $('secretError').textContent='';startPhotoSurprise();
 });
 $('secretAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlockBtn').click();});
 $('giftBtn').addEventListener('click',()=>{$('giftReveal').hidden=false;$('giftBtn').hidden=true;celebrate();});
@@ -73,17 +73,48 @@ $('shareBtn').addEventListener('click',()=>{
   window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
 });
 $('restartBtn').addEventListener('click',()=>{location.reload();});
-if (FRIEND_PHOTO) {
 
-    const image = document.createElement('img');
 
-    image.src = FRIEND_PHOTO;
-
-    image.alt = 'Birthday Legend';
-
-    $('finalPhoto').replaceChildren(image);
-
+// Photo surprise: upload photo1.jpg through photo5.jpg to the same GitHub folder.
+// If you have only four photos, remove the last entry.
+const photos = [
+  {file:'photo1.jpg',caption:'The birthday legend! 👑'},
+  {file:'photo2.jpg',caption:'Every moment is a memory ✨'},
+  {file:'photo3.jpg',caption:'Good times, great friendship 💖'},
+  {file:'photo4.jpg',caption:'Never stop smiling! 🎉'},
+  {file:'photo5.jpg',caption:'Happy Birthday, superstar! 🎂'}
+];
+let photoIndex=0, photoTimer=null;
+const photoPopup=$('photoPopup'),slideImage=$('slideImage');
+function displayPhoto(index){
+  photoIndex=(index+photos.length)%photos.length;
+  const item=photos[photoIndex];
+  slideImage.style.animation='none';void slideImage.offsetWidth;slideImage.style.animation='';
+  slideImage.src=item.file;
+  slideImage.alt='Birthday memory '+(photoIndex+1);
+  $('slideCaption').textContent=item.caption;
+  $('photoCount').textContent=(photoIndex+1)+' / '+photos.length;
+  $('prevPhoto').disabled=photoIndex===0;
+  $('nextPhoto').textContent=photoIndex===photos.length-1?'Finish →':'Next →';
+  clearTimeout(photoTimer);
+  photoTimer=setTimeout(()=>{if(photoIndex===photos.length-1)finishPhotoSurprise();else displayPhoto(photoIndex+1);},4500);
 }
+function startPhotoSurprise(){
+  photoPopup.hidden=false;
+  document.body.style.overflow='hidden';
+  displayPhoto(0);celebrate();$('nextPhoto').focus();
+}
+function finishPhotoSurprise(){
+  clearTimeout(photoTimer);photoPopup.hidden=true;
+  document.body.style.overflow='';showScreen('finale');celebrate();
+}
+$('prevPhoto').addEventListener('click',()=>displayPhoto(photoIndex-1));
+$('nextPhoto').addEventListener('click',()=>{if(photoIndex===photos.length-1)finishPhotoSurprise();else displayPhoto(photoIndex+1);});
+$('finishPhotos').addEventListener('click',finishPhotoSurprise);
+slideImage.addEventListener('error',()=>{
+  clearTimeout(photoTimer);
+  $('slideCaption').textContent='Photo not found: '+photos[photoIndex].file+' (check GitHub filename)';
+});
 
 // Optional tiny musical greeting, only starts after the visitor presses the sound button.
 let audioCtx=null;let musicOn=false;let musicTimer=null;let noteIndex=0;
