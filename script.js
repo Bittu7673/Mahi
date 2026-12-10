@@ -63,7 +63,7 @@ $('placeNext').addEventListener('click',()=>{
 $('acceptBtn').addEventListener('click',()=>showScreen('secret'));
 $('unlockBtn').addEventListener('click',()=>{
   const answer=$('secretAnswer').value.trim().replace(/\s+/g,' ').toLowerCase();
-  if(answer!== 'Bittur Bou'){$('secretError').textContent='Almost! Try the exact secret words shown above. ❤️';return;}
+  if(answer!== 'bittur bou'){$('secretError').textContent='Almost! Try the exact secret words shown above. ❤️';return;}
   $('secretError').textContent='';startPhotoSurprise();
 });
 $('secretAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlockBtn').click();});
