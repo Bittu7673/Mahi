@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Surprise 🎂</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #180033,
+        #570080,
+        #b5179e,
+        #ff4d8d
+    );
+    color: white;
+    overflow-x: hidden;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* BIRTHDAY LABEL */
+
+.badge {
+    background: rgba(255,255,255,0.18);
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* TITLE */
+
+h1 {
+    font-size: clamp(42px, 9vw, 90px);
+    font-weight: 900;
+    line-height: 1.1;
+    text-shadow: 0 0 30px rgba(255,105,180,0.8);
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #ff69b4;
+    }
+    to {
+        text-shadow:
+            0 0 25px #ff69b4,
+            0 0 45px #ff1493;
+    }
+}
+
+/* CAKE */
+
+.cake {
+    font-size: 95px;
+    margin: 25px 0;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* SUBTITLE */
+
+.subtitle {
+    font-size: clamp(17px, 4vw, 24px);
+    margin-top: 15px;
+    max-width: 500px;
+    line-height: 1.6;
+    color: #ffe6f2;
+}
+
+/* BUTTON */
+
+.start-btn {
+    margin-top: 35px;
+    padding: 18px 35px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #650052;
+    background: linear-gradient(
+        135deg,
+        #ffe259,
+        #ffa751
+    );
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+    max-width: 100%;
+}
+
+.start-btn:hover {
+    transform: scale(1.08);
+}
+
+.start-btn:active {
+    transform: scale(0.96);
+}
+
+/* FLOATING BALLOONS */
+
+.balloon {
+    position: fixed;
+    bottom: -120px;
+    font-size: 50px;
+    opacity: 0.7;
+    pointer-events: none;
+    animation: floatUp 12s linear infinite;
+}
+
+.balloon:nth-child(1) {
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.balloon:nth-child(2) {
+    left: 25%;
+    animation-delay: 3s;
+}
+
+.balloon:nth-child(3) {
+    left: 65%;
+    animation-delay: 6s;
+}
+
+.balloon:nth-child(4) {
+    left: 85%;
+    animation-delay: 2s;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+    to {
+        transform: translateY(-120vh) rotate(20deg);
+    }
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 40px;
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 35px 18px;
+    }
+
+    .cake {
+        font-size: 75px;
+    }
+
+    .start-btn {
+        width: 100%;
+        max-width: 320px;
+        font-size: 16px;
+        padding: 17px 20px;
+    }
+
+    .balloon {
+        font-size: 35px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- FLOATING BALLOONS -->
+
+<div class="balloon">🎈</div>
+<div class="balloon">🎈</div>
+<div class="balloon">🎈</div>
+<div class="balloon">🎈</div>
+
+<!-- MAIN CONTENT -->
+
+<main class="container">
+
+    <div class="badge">
+        ✨ A SPECIAL DAY HAS ARRIVED ✨
+    </div>
+
+    <h1>
+        HAPPY<br>
+        BIRTHDAY! 🎉
+    </h1>
+
+    <div class="cake">
+        🎂
+    </div>
+
+    <p class="subtitle">
+        Hey Birthday Legend! 👑
+        <br><br>
+        Today is all about YOU!
+        <br>
+        But wait...
+        <br>
+        Someone has planned a little
+        surprise for you! 🎁❤️
+    </p>
+
+    <button class="start-btn"
+        onclick="startSurprise()">
+        🎁 OPEN YOUR SURPRISE
+    </button>
+
+    <div class="footer">
+        Made with ❤️ for someone special
+    </div>
+
+</main>
+
+<script>
+
+function startSurprise() {
+
+    alert(
+        "🎉 Surprise! Your birthday adventure is about to begin! 🎂"
+    );
+
+}
+
+</script>
+
+</body>
+</html>
