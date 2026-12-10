@@ -5,7 +5,7 @@ const screens = ['welcome','party','budget','date','place','contract','secret','
 const $ = id => document.getElementById(id);
 const state = {budget:'',date:'',place:''};
 let noAttempts = 0;
-const jokes = ['Are you serious? 🤨',"Don't be so cheap! 😂",'Nice try, bro! 😎','Your friends are hungry! 🍕','Just click YES! 🤣','NO is on vacation! 🏖️'];
+const jokes = ['Are you serious? 🤨',"Don't be so cruel! 😂",'Nice try, Bou! 😎','Your BF is Waiting! 🍕','Just click YES! 🤣','NO is on vacation! 🏖️'];
 
 function showScreen(id){
   screens.forEach(name => { const el=$(name); el.hidden=name!==id; el.classList.toggle('active',name===id); });
@@ -63,7 +63,7 @@ $('placeNext').addEventListener('click',()=>{
 $('acceptBtn').addEventListener('click',()=>showScreen('secret'));
 $('unlockBtn').addEventListener('click',()=>{
   const answer=$('secretAnswer').value.trim().replace(/\s+/g,' ').toLowerCase();
-  if(answer!== 'i am your friend'){$('secretError').textContent='Almost! Try the exact secret words shown above. ❤️';return;}
+  if(answer!== 'Bittur Bou'){$('secretError').textContent='Almost! Try the exact secret words shown above. ❤️';return;}
   $('secretError').textContent='';startPhotoSurprise();
 });
 $('secretAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlockBtn').click();});
