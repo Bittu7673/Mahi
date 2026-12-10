@@ -47,9 +47,9 @@ document.querySelectorAll('[data-budget]').forEach(btn=>{
 });
 $('budgetNext').addEventListener('click',()=>{if(state.budget)showScreen('date');});
 const today=new Date();const localToday=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
-$('partyDate').min=localToday;
+$('meetDate').min=localToday;
 $('dateNext').addEventListener('click',()=>{
-  const val=$('partyDate').value;
+  const val=$('meetDate').value;
   if(!val||val<localToday){$('dateError').textContent='Please choose today or a future date.';return;}
   $('dateError').textContent='';state.date=val;showScreen('place');
 });
