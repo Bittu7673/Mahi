@@ -1,6 +1,6 @@
 'use strict';
 // CUSTOMIZE: Upload a permitted photo to your repository as friend.jpg, then change to 'friend.jpg'.
-const FRIEND_PHOTO = '';
+const FRIEND_PHOTO = 'friend.jpg';
 const screens = ['welcome','party','budget','date','place','contract','secret','finale'];
 const $ = id => document.getElementById(id);
 const state = {budget:'',date:'',place:''};
@@ -73,7 +73,17 @@ $('shareBtn').addEventListener('click',()=>{
   window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
 });
 $('restartBtn').addEventListener('click',()=>{location.reload();});
-if(FRIEND_PHOTO){['heroPhoto','finalPhoto'].forEach(id=>{const image=document.createElement('img');image.src=FRIEND_PHOTO;image.alt='Birthday friend photo';$(id).replaceChildren(image);});}
+if (FRIEND_PHOTO) {
+
+    const image = document.createElement('img');
+
+    image.src = FRIEND_PHOTO;
+
+    image.alt = 'Birthday Legend';
+
+    $('finalPhoto').replaceChildren(image);
+
+}
 
 // Optional tiny musical greeting, only starts after the visitor presses the sound button.
 let audioCtx=null;let musicOn=false;let musicTimer=null;let noteIndex=0;
