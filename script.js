@@ -78,11 +78,11 @@ $('restartBtn').addEventListener('click',()=>{location.reload();});
 // Photo surprise: upload photo1.jpg through photo5.jpg to the same GitHub folder.
 // If you have only four photos, remove the last entry.
 const photos = [
-  {file:'photo1.jpg',caption:'The birthday legend! 👑'},
-  {file:'photo2.jpg',caption:'Every moment is a memory ✨'},
-  {file:'photo3.jpg',caption:'Good times, great friendship 💖'},
-  {file:'photo4.jpg',caption:'Never stop smiling! 🎉'},
-  {file:'photo5.jpg',caption:'Happy Birthday, superstar! 🎂'}
+  {file:'photo1.jpg',caption:'The  QUEEN! 👑'},
+  {file:'photo2.jpg',caption:'Most precious ✨'},
+  {file:'photo3.jpg',caption:'Most gorgeous 💖'},
+  {file:'photo4.jpg',caption:'Most adorable! 🎉'},
+  {file:'photo5.jpg',caption:'Beautiful!Among All 🎂'}
 ];
 let photoIndex=0, photoTimer=null;
 const photoPopup=$('photoPopup'),slideImage=$('slideImage');
