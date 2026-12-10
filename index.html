@@ -1,467 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>Birthday Surprise 🎂</title>
-
-<style>
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    min-height: 100vh;
-    min-height: 100dvh;
-    font-family: 'Trebuchet MS', Arial, sans-serif;
-    background: linear-gradient(
-        135deg,
-        #180033,
-        #570080,
-        #b5179e,
-        #ff4d8d
-    );
-    color: white;
-    overflow-x: hidden;
-}
-
-/* MAIN CONTAINER */
-
-.container {
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 50px 20px;
-    position: relative;
-    z-index: 2;
-}
-
-/* BIRTHDAY LABEL */
-
-.badge {
-    background: rgba(255,255,255,0.18);
-    padding: 10px 22px;
-    border-radius: 30px;
-    font-size: 13px;
-    letter-spacing: 2px;
-    margin-bottom: 25px;
-    border: 1px solid rgba(255,255,255,0.3);
-}
-
-/* TITLE */
-
-h1 {
-    font-size: clamp(42px, 9vw, 90px);
-    font-weight: 900;
-    line-height: 1.1;
-    text-shadow: 0 0 30px rgba(255,105,180,0.8);
-    animation: glow 2s infinite alternate;
-}
-
-@keyframes glow {
-    from {
-        text-shadow: 0 0 10px #ff69b4;
-    }
-    to {
-        text-shadow:
-            0 0 25px #ff69b4,
-            0 0 45px #ff1493;
-    }
-}
-
-/* CAKE */
-
-.cake {
-    font-size: 95px;
-    margin: 25px 0;
-    animation: bounce 2s infinite;
-}
-
-@keyframes bounce {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-15px);
-    }
-}
-
-/* SUBTITLE */
-
-.subtitle {
-    font-size: clamp(17px, 4vw, 24px);
-    margin-top: 15px;
-    max-width: 500px;
-    line-height: 1.6;
-    color: #ffe6f2;
-}
-
-/* BUTTON */
-
-.start-btn {
-    margin-top: 35px;
-    padding: 18px 35px;
-    font-size: 18px;
-    font-weight: bold;
-    color: #650052;
-    background: linear-gradient(
-        135deg,
-        #ffe259,
-        #ffa751
-    );
-    border: none;
-    border-radius: 50px;
-    cursor: pointer;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    transition: transform 0.3s;
-    max-width: 100%;
-}
-
-.start-btn:hover {
-    transform: scale(1.08);
-}
-
-.start-btn:active {
-    transform: scale(0.96);
-}
-
-/* FLOATING BALLOONS */
-
-.balloon {
-    position: fixed;
-    bottom: -120px;
-    font-size: 50px;
-    opacity: 0.7;
-    pointer-events: none;
-    animation: floatUp 12s linear infinite;
-}
-
-.balloon:nth-child(1) {
-    left: 5%;
-    animation-delay: 0s;
-}
-
-.balloon:nth-child(2) {
-    left: 25%;
-    animation-delay: 3s;
-}
-
-.balloon:nth-child(3) {
-    left: 65%;
-    animation-delay: 6s;
-}
-
-.balloon:nth-child(4) {
-    left: 85%;
-    animation-delay: 2s;
-}
-
-@keyframes floatUp {
-    from {
-        transform: translateY(0) rotate(0deg);
-    }
-    to {
-        transform: translateY(-120vh) rotate(20deg);
-    }
-}
-
-/* FOOTER */
-
-.footer {
-    margin-top: 40px;
-    font-size: 13px;
-    opacity: 0.75;
-}
-
-/* MOBILE OPTIMIZATION */
-
-@media (max-width: 600px) {
-
-    .container {
-        padding: 35px 18px;
-    }
-
-    .cake {
-        font-size: 75px;
-    }
-
-    .start-btn {
-        width: 100%;
-        max-width: 320px;
-        font-size: 16px;
-        padding: 17px 20px;
-    }
-
-    .balloon {
-        font-size: 35px;
-    }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-}
-/* PARTY CHALLENGE */
-
-[hidden] {
-    display: none !important;
-}
-
-.party-page {
-    min-height: 100vh;
-    min-height: 100dvh;
-    padding: 40px 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    position: relative;
-    z-index: 3;
-}
-
-.party-title {
-    font-size: clamp(30px, 7vw, 55px);
-}
-
-.party-question {
-    font-size: 23px;
-    margin: 30px 0;
-    max-width: 400px;
-}
-
-.party-buttons {
-    width: min(100%, 420px);
-    min-height: 180px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 18px;
-}
-
-#yesBtn, #noBtn {
-    padding: 16px 25px;
-    border: none;
-    border-radius: 40px;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-    touch-action: manipulation;
-}
-
-#yesBtn {
-    background: #00ff99;
-    color: #003322;
-    transition: transform 0.2s;
-}
-
-#noBtn {
-    background: #ff3366;
-    color: white;
-    position: relative;
-    z-index: 5;
-}
-
-#funnyMessage {
-    margin-top: 25px;
-    font-size: 19px;
-    font-weight: bold;
-    min-height: 60px;
-    max-width: 350px;
-}
-
-@media (max-width: 600px) {
-    .party-question {
-        font-size: 20px;
-    }
-
-    #yesBtn, #noBtn {
-        font-size: 15px;
-    }
-}
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#39005f">
+  <title>Birthday Surprise 🎂</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { font-family: 'Trebuchet MS', Arial, sans-serif; color: white; background: linear-gradient(135deg,#180033,#570080,#b5179e,#ff4d8d); overflow-x: hidden; }
+    [hidden] { display: none !important; }
+    .screen { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 48px 20px; position: relative; z-index: 2; }
+    .badge { background: rgba(255,255,255,.18); padding: 10px 18px; border-radius: 30px; font-size: 12px; letter-spacing: 1.5px; border: 1px solid rgba(255,255,255,.3); }
+    h1 { font-size: clamp(40px,9vw,88px); line-height: 1.1; margin: 25px 0 0; text-shadow: 0 0 25px rgba(255,105,180,.8); animation: glow 2s infinite alternate; }
+    @keyframes glow { from { text-shadow: 0 0 10px #ff69b4; } to { text-shadow: 0 0 25px #ff69b4, 0 0 45px #ff1493; } }
+    .cake { font-size: 90px; margin: 22px 0; animation: bounce 2s infinite; }
+    @keyframes bounce { 50% { transform: translateY(-15px); } }
+    .subtitle { font-size: clamp(17px,4vw,23px); line-height: 1.6; color: #ffe6f2; max-width: 500px; margin: 10px 0; }
+    button { font-family: inherit; cursor: pointer; touch-action: manipulation; border: 0; font-weight: bold; }
+    button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    .start-btn { margin-top: 32px; padding: 18px 30px; max-width: 100%; border-radius: 50px; font-size: 17px; color: #650052; background: linear-gradient(135deg,#ffe259,#ffa751); box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+    .start-btn:active { transform: scale(.97); }
+    .footer { margin-top: 35px; font-size: 13px; opacity: .8; }
+    .balloon { position: fixed; bottom: -100px; font-size: 42px; opacity: .6; pointer-events: none; z-index: 0; animation: floatUp 12s linear infinite; }
+    .balloon:nth-child(1) { left: 5%; animation-delay: 0s; }
+    .balloon:nth-child(2) { left: 25%; animation-delay: 3s; }
+    .balloon:nth-child(3) { left: 65%; animation-delay: 6s; }
+    .balloon:nth-child(4) { left: 85%; animation-delay: 2s; }
+    @keyframes floatUp { to { transform: translateY(-125vh) rotate(20deg); } }
+    .party-title { font-size: clamp(34px,8vw,60px); margin: 0; }
+    .party-question { font-size: clamp(21px,5vw,27px); line-height: 1.4; max-width: 430px; margin: 28px 0; }
+    .party-buttons { display: flex; flex-direction: column; align-items: center; gap: 24px; width: 100%; min-height: 155px; }
+    #yesBtn, #noBtn { padding: 17px 24px; border-radius: 40px; font-size: 16px; max-width: calc(100vw - 24px); }
+    #yesBtn { background: #00ff99; color: #003322; transition: transform .15s; }
+    #noBtn { background: #ff3366; color: white; z-index: 5; }
+    #funnyMessage { font-size: 19px; font-weight: bold; min-height: 55px; max-width: 360px; margin: 18px 0 0; }
+    @media (max-width: 600px) { .screen { padding: 35px 18px; } .cake { font-size: 72px; } .start-btn { width: 100%; max-width: 320px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
 </head>
-
 <body>
+  <div class="balloon" aria-hidden="true">🎈</div>
+  <div class="balloon" aria-hidden="true">🎈</div>
+  <div class="balloon" aria-hidden="true">🎈</div>
+  <div class="balloon" aria-hidden="true">🎈</div>
 
-<!-- FLOATING BALLOONS -->
+  <main id="homePage" class="screen">
+    <div class="badge">✨ A SPECIAL DAY HAS ARRIVED ✨</div>
+    <h1>HAPPY<br>BIRTHDAY! 🎉</h1>
+    <div class="cake" aria-hidden="true">🎂</div>
+    <p class="subtitle">Hey Birthday Legend! 👑<br><br>Today is all about YOU!<br>But wait...<br>Someone has planned a little surprise for you! 🎁❤️</p>
+    <button id="startBtn" class="start-btn" type="button">🎁 OPEN YOUR SURPRISE</button>
+    <div class="footer">Made with ❤️ for someone special</div>
+  </main>
 
-<div class="balloon">🎈</div>
-<div class="balloon">🎈</div>
-<div class="balloon">🎈</div>
-<div class="balloon">🎈</div>
-
-<!-- MAIN CONTENT -->
-
-<main class="container">
-
-    <div class="badge">
-        ✨ A SPECIAL DAY HAS ARRIVED ✨
-    </div>
-
-    <h1>
-        HAPPY<br>
-        BIRTHDAY! 🎉
-    </h1>
-
-    <div class="cake">
-        🎂
-    </div>
-
-    <p class="subtitle">
-        Hey Birthday Legend! 👑
-        <br><br>
-        Today is all about YOU!
-        <br>
-        But wait...
-        <br>
-        Someone has planned a little
-        surprise for you! 🎁❤️
-    </p>
-
-    <button class="start-btn"
-        onclick="startSurprise()">
-        🎁 OPEN YOUR SURPRISE
-    </button>
-
-    <div class="footer">
-        Made with ❤️ for someone special
-    </div>
-
-</main>
-
-<script>
-
-function startSurprise() {
-
-    document.querySelector(".container").hidden = true;
-
-    document.getElementById("partyPage").hidden = false;
-
-    window.scrollTo(0, 0);
-}
-
-// FUNNY MESSAGES
-
-const funnyMessages = [
-    "Are you serious? 🤨",
-    "Don't be so cheap! 😂",
-    "Nice try, bro! 😎",
-    "Your friends are hungry! 🍕",
-    "Just click YES! 🤣",
-    "The NO button is on vacation! 🏖️"
-];
-
-let noAttempts = 0;
-
-const noBtn = document.getElementById("noBtn");
-const yesBtn = document.getElementById("yesBtn");
-
-function moveNoButton() {
-
-    const buttonWidth = noBtn.offsetWidth;
-    const buttonHeight = noBtn.offsetHeight;
-
-    const maxX = Math.max(
-        0,
-        window.innerWidth - buttonWidth - 20
-    );
-
-    const maxY = Math.max(
-        0,
-        window.innerHeight - buttonHeight - 20
-    );
-
-    const randomX = 10 + Math.random() * maxX;
-    const randomY = 10 + Math.random() * maxY;
-
-    noBtn.style.position = "fixed";
-    noBtn.style.left = Math.min(randomX, maxX + 10) + "px";
-    noBtn.style.top = Math.min(randomY, maxY + 10) + "px";
-
-    const message =
-        funnyMessages[noAttempts % funnyMessages.length];
-
-    document.getElementById("funnyMessage").textContent =
-        message;
-
-    noAttempts++;
-
-    const scale = Math.min(1 + noAttempts * 0.1, 1.5);
-
-    yesBtn.style.transform = `scale(${scale})`;
-}
-
-// DESKTOP: MOVE WHEN MOUSE APPROACHES
-
-noBtn.addEventListener("mouseenter", moveNoButton);
-
-// MOBILE: MOVE WHEN TOUCHED
-
-noBtn.addEventListener("touchstart", function(event) {
-    event.preventDefault();
-    moveNoButton();
-}, { passive: false });
-
-// PREVENT CLICKING NO
-
-noBtn.addEventListener("click", function(event) {
-    event.preventDefault();
-    moveNoButton();
-});
-
-// YES BUTTON
-
-function sayYes() {
-
-    alert(
-        "🎉 FINALLY! We knew you were generous! 😂🍕"
-    );
-
-}
-
-<!-- PARTY CHALLENGE SCREEN -->
-
-<section id="partyPage" class="party-page" hidden>
-
-    <h1 class="party-title">
-        🎉 PARTY TIME! 🎉
-    </h1>
-
-    <p class="party-question">
-        Will you give us a birthday party? 🍕😂
-    </p>
-
+  <section id="partyPage" class="screen" hidden aria-label="Birthday party challenge">
+    <h1 class="party-title">🎉 PARTY TIME! 🎉</h1>
+    <p class="party-question">Will you give us a birthday party? 🍕😂</p>
     <div class="party-buttons">
-
-        <button id="yesBtn" onclick="sayYes()">
-            ✅ YES, OF COURSE!
-        </button>
-
-        <button id="noBtn">
-            ❌ NO, I'M BROKE!
-        </button>
-
+      <button id="yesBtn" type="button">✅ YES, OF COURSE!</button>
+      <button id="noBtn" type="button">❌ NO, I'M BROKE!</button>
     </div>
-
     <p id="funnyMessage" aria-live="polite"></p>
+  </section>
 
-</section>
-</script>
+  <script>
+    const homePage = document.getElementById('homePage');
+    const partyPage = document.getElementById('partyPage');
+    const startBtn = document.getElementById('startBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const funnyMessage = document.getElementById('funnyMessage');
+    const funnyMessages = [
+      'Are you serious? 🤨',
+      "Don't be so cheap! 😂",
+      'Nice try, bro! 😎',
+      'Your friends are hungry! 🍕',
+      'Just click YES! 🤣',
+      'The NO button is on vacation! 🏖️'
+    ];
+    let noAttempts = 0;
 
+    startBtn.addEventListener('click', () => {
+      homePage.hidden = true;
+      partyPage.hidden = false;
+      window.scrollTo(0, 0);
+    });
+
+    function moveNoButton() {
+      if (partyPage.hidden) return;
+      const padding = 12;
+      const width = noBtn.offsetWidth;
+      const height = noBtn.offsetHeight;
+      const leftLimit = Math.max(padding, window.innerWidth - width - padding);
+      const topLimit = Math.max(padding, window.innerHeight - height - padding);
+      const left = padding + Math.random() * (leftLimit - padding);
+      const top = padding + Math.random() * (topLimit - padding);
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = left + 'px';
+      noBtn.style.top = top + 'px';
+      funnyMessage.textContent = funnyMessages[noAttempts % funnyMessages.length];
+      noAttempts++;
+      yesBtn.style.transform = 'scale(' + Math.min(1 + noAttempts * 0.08, 1.35) + ')';
+    }
+
+    // Pointer events work for both touchscreens and mouse input.
+    noBtn.addEventListener('pointerdown', event => {
+      event.preventDefault();
+      moveNoButton();
+    });
+    noBtn.addEventListener('mouseenter', event => {
+      if (event.pointerType !== 'touch') moveNoButton();
+    });
+    noBtn.addEventListener('click', event => {
+      event.preventDefault();
+      moveNoButton();
+    });
+    yesBtn.addEventListener('click', () => {
+      alert('🎉 FINALLY! We knew you were generous! 😂🍕');
+    });
+  </script>
 </body>
 </html>
