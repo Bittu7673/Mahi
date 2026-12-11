@@ -1,6 +1,6 @@
 'use strict';
 // CUSTOMIZE: Upload a permitted photo to your repository as friend.jpg, then change to 'friend.jpg'.
-const FRIEND_PHOTO = ''; // Homepage stays without a photo; slideshow below uses photo1.jpg ... photo5.jpg
+const FRIEND_PHOTO = 'friend.jpg'; // Homepage stays without a photo; slideshow below uses photo1.jpg ... photo5.jpg
 const screens = ['welcome','party','budget','date','place','contract','secret','finale'];
 const $ = id => document.getElementById(id);
 const state = {budget:'',date:'',place:''};
